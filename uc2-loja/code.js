@@ -13,12 +13,12 @@ async function main() { // Função assíncrona
         const preco = 199.90; // Preço unitário
         const estoque = 6; // Quantidade inicial
         await db.query( // Envia o cadastro ao banco
-        "INSERT INTO profutos (nome, preco, estoque) " +
+        "INSERT INTO produtos (nome, preco, estoque) " +
         "VALUES ($1, $2, $3)", // SQL com parâmetros
         [nome, preco, estoque] // Valores dos parâmetros
         ); // Finaliza o cadastro
         const r = await db.query( // Envia SQL ao banco
-            "SELECT * FROM profutos ORDER BY id" // Consulta
+            "SELECT * FROM produtos ORDER BY id" // Consulta
         ); // Recebe o resultado
         console.table(r.rows); // Mostra os registros
     } catch (erro) { // Captura falhas

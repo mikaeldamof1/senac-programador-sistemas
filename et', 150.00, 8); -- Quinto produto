@@ -1,0 +1,13 @@
+                                Table "public.produtos"
+ Column  |          Type          | Collation | Nullable |           Default            
+---------+------------------------+-----------+----------+------------------------------
+ id      | integer                |           | not null | generated always as identity
+ nome    | character varying(100) |           | not null | 
+ preco   | numeric(10,2)          |           | not null | 
+ estoque | integer                |           | not null | 
+Indexes:
+    "produtos_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "produtos_estoque_check" CHECK (estoque >= 0)
+    "produtos_preco_check" CHECK (preco >= 0::numeric)
+
